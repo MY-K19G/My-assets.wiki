@@ -90,13 +90,13 @@ You can define package-specific loggers for more granular control over logging, 
 ```
 
 ### Explanation:
-* name="com.example": This logger is specific to the com.example package.
-* level="DEBUG": Logs at the DEBUG level or higher (e.g., INFO, WARN, ERROR) for this package.
-* additivity="false": Prevents the logs from being passed to the root logger, so only the CONSOLE appender will be used for this package.
-* name="org.springframework": Sets the logging level for Spring Framework classes to WARN, meaning only WARN and ERROR logs will be shown.
-* name="org.hibernate.SQL": Disables Hibernate SQL logging (level="OFF").
+* `name="com.example"`: This logger is specific to the com.example package.
+* `level="DEBUG"`: Logs at the DEBUG level or higher (e.g., INFO, WARN, ERROR) for this package.
+* `additivity="false"`: Prevents the logs from being passed to the root logger, so only the CONSOLE appender will be used for this package.
+* `name="org.springframework"`: Sets the logging level for Spring Framework classes to WARN, meaning only WARN and ERROR logs will be shown.
+* `name="org.hibernate.SQL"`: Disables Hibernate SQL logging (level="OFF").
 
-##  Threshold Filter
+## Threshold Filter
  The threshold filter allows filtering logs based on their level. In this case, only ERROR logs will be shown in a filtered console appender.
 
 ```
@@ -111,8 +111,8 @@ You can define package-specific loggers for more granular control over logging, 
 ```
 
 ### Explanation:
-* filter class="ch.qos.logback.classic.filter.ThresholdFilter": Specifies the log level filter.
-* level="ERROR": Only logs with an ERROR level or higher will be processed by this appender.
+* `filter class="ch.qos.logback.classic.filter.ThresholdFilter"`: Specifies the log level filter.
+* `level="ERROR"`: Only logs with an ERROR level or higher will be processed by this appender.
 
 ## Async Appender
 The async appender is useful for high-performance logging by writing logs asynchronously in a separate thread.
@@ -124,7 +124,7 @@ The async appender is useful for high-performance logging by writing logs asynch
 ```
 
 ### Explanation:
-* class="ch.qos.logback.classic.AsyncAppender": Specifies that logs should be written asynchronously.
+* `class="ch.qos.logback.classic.AsyncAppender"`: Specifies that logs should be written asynchronously.
 * `<appender-ref ref="FILE" />`: The async appender references the file appender to write logs to the file.
 * This configuration improves performance by offloading the logging task to a separate thread, ensuring the main application threads are not blocked by I/O operations.
 
@@ -136,5 +136,5 @@ The status listener outputs internal Logback status messages to the console. Thi
 ```
 
 ### Explanation:
-* class="ch.qos.logback.core.status.OnConsoleStatusListener": Specifies that Logback should log its internal status to the console.
+* `class="ch.qos.logback.core.status.OnConsoleStatusListener"`: Specifies that Logback should log its internal status to the console.
 * This is useful when debugging logback configuration issues.
